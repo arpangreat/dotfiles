@@ -1,5 +1,7 @@
 local M = {}
 
+require("core.blink_build").setup()
+
 function M.setup()
 	require("blink.cmp").setup({
 		keymap = {
@@ -24,7 +26,13 @@ function M.setup()
 
 			completion = {
 				ghost_text = { enabled = false },
-				menu = { auto_show = true },
+				menu = {
+					auto_show = function(ctx)
+						return vim.fn.getcmdtype() == ":"
+						-- enable for inputs as well, with:
+						-- or vim.fn.getcmdtype() == '@'
+					end,
+				},
 			},
 		},
 		completion = {
@@ -67,5 +75,21 @@ function M.setup()
 		},
 	})
 end
+
+M.specs = {
+	{ src = "saghen/blink.lib", setup = false },
+	{ src = "rafamadriz/friendly-snippets", setup = false },
+	{
+		src = "saghen/blink.cmp",
+		setup = false,
+		on_setup = function()
+			-- PackChanged fires during vim.pack.add() on install/update.
+			-- Complete the native matcher build before configuring blink.cmp.
+			-- require("core.blink_build").run_if_required()
+			require("blink.cmp").build():pwait()
+			M.setup()
+		end,
+	},
+}
 
 return M
