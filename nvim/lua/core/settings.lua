@@ -53,7 +53,8 @@ o.laststatus = 3
 g.grepprg = "rg --vimgrep --smart-case"
 g.grepformat = "%f:%l:%c:%m"
 
-o.messagesopt = "hit-enter,history:500,maxheight:50,pager:<CR>,timeout:5000"
+o.messagesopt = "hit-enter,history:500,maxheight:50,pager:<CR>,progress:c,timeout:5000"
+-- o.messagesopt = "hit-enter,maxheight:50"
 
 g.health = { style = "float" }
 

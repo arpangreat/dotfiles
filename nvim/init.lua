@@ -9,8 +9,6 @@ require("statusline")
 require("configs.config")
 require("configs.lsp")
 
-pcall(vim.cmd.packadd, "nvim.undotree")
-pcall(vim.cmd.packadd, "nvim.difftool")
 require("vim._core.ui2").enable({
 	enable = true,
 	msg = {
@@ -41,10 +39,12 @@ require("vim._core.ui2").enable({
 			verbose = "pager",
 			wildlist = "cmd",
 			wmsg = "msg",
-			-- typed_cmd = "cmd",
+			typed_cmd = "cmd",
 		},
 		dialog = { height = 0.5 },
 		msg = { height = 0.3 },
 		pager = { height = 0.5 },
 	},
 })
+pcall(vim.cmd.packadd, "nvim.undotree")
+pcall(vim.cmd.packadd, "nvim.difftool")

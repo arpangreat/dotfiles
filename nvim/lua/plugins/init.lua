@@ -15,6 +15,7 @@ local modules = {
 	"whichkey",
 	"videre",
 	"ipynb",
+	"tiny-cmdline",
 }
 
 local all_specs = {}
