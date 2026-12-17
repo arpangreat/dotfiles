@@ -2,8 +2,9 @@
 
 local main_mod = "SUPER"
 
--- hl.monitor({ output = "eDP-1", mode = "1920x1080@60", position = "0x0", scale = "1" })
--- hl.monitor({ output = "HDMI-A-1", mode = "1920x1080@75", position = "auto", scale = "1" })
+hl.monitor({ output = "eDP-1", mode = "1920x1080@60", position = "0x0", scale = "1" })
+-- Mirror eDP-1 onto HDMI-A-1 (use mode = "1920x1080@60" if a projector's preferred EDID mode fails)
+hl.monitor({ output = "HDMI-A-1", mode = "preferred", position = "auto", scale = "1", mirror = "eDP-1" })
 hl.monitor({ output = "", mode = "preferred", position = "auto", scale = "1" })
 
 hl.on("hyprland.start", function()
@@ -42,12 +43,13 @@ hl.env("QT_AUTO_SCREEN_SCALE_FACTOR", "1")
 hl.env("XDG_SESSION_TYPE", "wayland")
 hl.env("QT_WAYLAND_DISABLE_WINDOWDECORATION", "1")
 hl.env("ELECTRON_OZONE_PLATFORM_HINT", "wayland")
-hl.env("AQ_NO_MODIFIERS", "1")
-hl.env("AQ_DRM_DEVICES", "/dev/dri/card1")
+-- Avoid forcing linear-only DRM buffers or hardcoding card1; both can break external HDMI scanout.
+-- hl.env("AQ_NO_MODIFIERS", "1")
+-- hl.env("AQ_DRM_DEVICES", "/dev/dri/card1")
 
-hl.workspace_rule({ workspace = "1", monitor = "HDMI-A-1", persistent = true, default = true })
-hl.workspace_rule({ workspace = "2", monitor = "HDMI-A-1", persistent = true, default = true })
-hl.workspace_rule({ workspace = "3", monitor = "eDP-1", persistent = true, default = true })
+hl.workspace_rule({ workspace = "1", monitor = "eDP-1", persistent = true, default = true })
+hl.workspace_rule({ workspace = "2", monitor = "eDP-1", persistent = true })
+hl.workspace_rule({ workspace = "3", monitor = "eDP-1", persistent = true })
 
 hl.config({
 	input = {
@@ -92,7 +94,7 @@ hl.config({
 		dim_strength = 0.1,
 	},
 	render = {
-		direct_scanout = true,
+		direct_scanout = false,
 		new_render_scheduling = true,
 	},
 	animations = {
