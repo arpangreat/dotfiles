@@ -15,6 +15,11 @@
    "global_shortcuts": {
       "toggle": "super+SPACE"
    },
+   "font": {
+      "normal": {
+         "family": "Maple Mono NF"
+      }
+   },
    "theme": {
       "dark": {
          "name": "tokyo-night-storm"
