@@ -59,6 +59,7 @@ local filetypes = {
 	"hyprlang",
 	"diff",
 	"markdown",
+	"sql",
 	-- "ghostty",
 }
 
@@ -85,10 +86,14 @@ function M.setup()
 	-- Defer parser installation to after startup — it does synchronous
 	-- filesystem stat calls for every parser in the list.
 	local timer = vim.uv.new_timer()
-	timer:start(50, 0, vim.schedule_wrap(function()
-		timer:close()
-		treesitter.install(parsers)
-	end))
+	timer:start(
+		50,
+		0,
+		vim.schedule_wrap(function()
+			timer:close()
+			treesitter.install(parsers)
+		end)
+	)
 
 	vim.api.nvim_create_autocmd("FileType", {
 		pattern = filetypes,
@@ -101,14 +106,18 @@ function M.setup()
 			end
 			-- Defer parsing to next event loop iteration so the buffer renders first
 			local ts_timer = vim.uv.new_timer()
-			ts_timer:start(0, 0, vim.schedule_wrap(function()
-				ts_timer:close()
-				if not vim.api.nvim_buf_is_valid(bufnr) then
-					return
-				end
-				vim.treesitter.start(bufnr)
-				vim.bo[bufnr].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
-			end))
+			ts_timer:start(
+				0,
+				0,
+				vim.schedule_wrap(function()
+					ts_timer:close()
+					if not vim.api.nvim_buf_is_valid(bufnr) then
+						return
+					end
+					vim.treesitter.start(bufnr)
+					vim.bo[bufnr].indentexpr = "v:lua.require'nvim-treesitter'.indentexpr()"
+				end)
+			)
 		end,
 	})
 end
