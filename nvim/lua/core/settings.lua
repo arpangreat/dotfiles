@@ -23,6 +23,8 @@ o.matchtime = 2
 o.title = true
 o.splitbelow = true
 o.splitright = true
+o.breakindent = true
+o.smoothscroll = true
 
 o.number = true
 o.relativenumber = true
@@ -38,7 +40,7 @@ o.timeout = true
 o.timeoutlen = 300
 o.ttimeoutlen = 0
 o.updatetime = 50
-vim.opt.shortmess:append("c")
+vim.opt.shortmess:append("cw")
 o.showmode = false
 
 g.loaded_node_provider = 0

@@ -15,8 +15,11 @@ palette = 13=#dab8ff
 palette = 14=#a8f5ff
 palette = 15=#E5E9FF
 
-foreground = #D7E5F7
-background = #011627
+# foreground = #D7E5F7
+# background = #011627
+
+foreground = #c8d3f5
+background = #12131c
 
 cursor-color = cell-foreground
 cursor-text = cell-background

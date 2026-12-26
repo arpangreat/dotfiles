@@ -16,6 +16,7 @@ local modules = {
 	"videre",
 	"ipynb",
 	"tiny-cmdline",
+	"oil",
 }
 
 local all_specs = {}

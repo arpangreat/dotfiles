@@ -47,6 +47,9 @@ map("n", "<M-k>", "<cmd>TmuxNavigateUp<cr>")
 map("n", "<M-l>", "<cmd>TmuxNavigateRight<cr>")
 map("n", "<M-\\>", "<cmd>TmuxNavigatePrevious<cr>")
 
+-- Oil
+vim.keymap.set("n", "-", "<CMD>Oil<CR>", { desc = "Open parent directory" })
+
 -- Make command
 map("n", "gm", function()
 	vim.cmd("silent make")

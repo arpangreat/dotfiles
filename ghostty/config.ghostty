@@ -105,8 +105,8 @@ palette-generate = true
 # background-blur = true
 
 keybind = ctrl+enter=unbind
-keybind = ctrl+enter=text:\x1b[13;5u
 keybind = global:super+`=toggle_quick_terminal
+keybind = shift+enter=text:\x1b\r
 
 # window-padding-x = 2
 #
@@ -118,14 +118,14 @@ gtk-single-instance = false
 # gtk-tabs-location = top
 # gtk-wide-tabs = false
 # gtk-toolbar-style = flat
-# window-padding-balance = true
+window-padding-balance = true
 # window-padding-color = extend-always
 
 window-theme = ghostty
 
 window-show-tab-bar = never
 
-# window-decoration = false
+window-decoration = false
 
 # gtk-toolbar-style = raised-border
 
@@ -158,7 +158,9 @@ link-previews = true
 # custom-shader = /home/arpangreat/ghostty-shader-playground/public/shaders/cursor_smear.glsl
 # custom-shader = /home/arpangreat/dotfiles/ghostty/shaders/cursor_smear_fade.glsl
 # custom-shader = /home/arpangreat/dotfiles/ghostty/shaders/cursor_smear_mine.glsl
+custom-shader = /home/arpangreat/dotfiles/ghostty/shaders/cursor_warp.glsl
 
-custom-shader-animation = false
+
+custom-shader-animation = true
 
 term = tmux-256color
