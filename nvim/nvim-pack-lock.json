@@ -17,7 +17,7 @@
       "src": "https://github.com/rafamadriz/friendly-snippets"
     },
     "fzf-lua": {
-      "rev": "eabc3960f3b6748f4d799ab7d5774538b5150f4c",
+      "rev": "14d424a8b8a1deae8fa85f2c19c75a01a09b9cb8",
       "src": "https://github.com/ibhagwan/fzf-lua"
     },
     "fzf-lua-lazy.nvim": {
@@ -33,7 +33,7 @@
       "src": "https://github.com/Owen-Dechow/graph_view_yaml_parser"
     },
     "ipynb.nvim": {
-      "rev": "298ac5586179280042f3d83aef755d2c014a5ce1",
+      "rev": "817b759aaad4bc04604ce4725cb9a7f41f65ddaf",
       "src": "https://github.com/ajbucci/ipynb.nvim"
     },
     "mason.nvim": {
@@ -61,7 +61,7 @@
       "src": "https://github.com/windwp/nvim-autopairs"
     },
     "nvim-treesitter": {
-      "rev": "8ba77e79d8d734ac2184bfee0aaff397d3eb7f49",
+      "rev": "f4f7bbdd7ad17ceb77d648b023a3017656d3cbeb",
       "src": "https://github.com/nvim-treesitter/nvim-treesitter",
       "version": "'main'"
     },
@@ -88,6 +88,10 @@
     "vim-tmux-navigator": {
       "rev": "fb217852efb294a50a10507fc8d53709696b6e23",
       "src": "https://github.com/christoomey/vim-tmux-navigator"
+    },
+    "vimtex": {
+      "rev": "f82ac76e7e5c84db98f0530b2d95bfe47e71d37b",
+      "src": "https://github.com/Nvimtex/vimtex"
     },
     "which-key.nvim": {
       "rev": "3aab2147e74890957785941f0c1ad87d0a44c15a",

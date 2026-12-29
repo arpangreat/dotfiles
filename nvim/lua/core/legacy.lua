@@ -14,5 +14,5 @@ g.loaded_Syntax = 1
 g.loaded_tutor_mode_plugin = 1
 g.loaded_2html_plugin = 1
 -- Also skip matchit/matchparen if not needed (they source vimscript)
-g.loaded_matchit = 1
-g.loaded_matchparen = 1
+-- g.loaded_matchit = 1
+-- g.loaded_matchparen = 1

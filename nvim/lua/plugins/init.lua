@@ -17,6 +17,7 @@ local modules = {
 	"ipynb",
 	"tiny-cmdline",
 	"oil",
+	"vimtex",
 }
 
 local all_specs = {}
